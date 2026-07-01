@@ -1,0 +1,88 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Declaração de segurança de dados do Infinity Player.
+
+    Este arquivo documenta EXATAMENTE o que você deve declarar no formulário
+    "Segurança dos dados" do Google Play Console.
+
+    COMO USAR:
+    1. Acesse play.google.com/console → seu app → Conteúdo do app → Segurança dos dados
+    2. Use as seções abaixo como referência para preencher o formulário.
+    ─────────────────────────────────────────────────────────────────────────────
+
+    RESUMO PARA O PLAY CONSOLE:
+
+    ✅ O app coleta ou compartilha dados com terceiros?
+       Resposta: SIM (apenas versão gratuita, via AdMob)
+
+    ✅ Todos os dados do usuário são criptografados em trânsito?
+       Resposta: SIM (HTTPS para todas as conexões de API)
+       NOTA: As conexões IPTV do usuário podem ser HTTP (depende do servidor dele)
+       — marcar "Sim" apenas para dados coletados PELO APP (AdMob usa HTTPS).
+
+    ✅ Os usuários podem solicitar exclusão de dados?
+       Resposta: SIM (desinstalando o app ou removendo o perfil)
+
+    ─────────────────────────────────────────────────────────────────────────────
+    TIPOS DE DADOS A DECLARAR NO PLAY CONSOLE:
+
+    1. DADOS FINANCEIROS → NÃO coleta
+    2. SAÚDE E FITNESS → NÃO coleta
+    3. MENSAGENS → NÃO coleta
+    4. FOTOS E VÍDEOS → NÃO coleta (o app reproduz, não salva)
+    5. ARQUIVOS E DOCUMENTOS → NÃO coleta
+    6. CALENDÁRIO → NÃO coleta
+    7. CONTATOS → NÃO coleta
+    8. IDs DO DISPOSITIVO → SIM (Advertising ID — somente versão free, via AdMob)
+       - Finalidade: Publicidade ou marketing
+       - Compartilhado com: Google (AdMob)
+       - Processamento opcional: Usuário pode desativar nas configurações do dispositivo
+    9. INFORMAÇÕES PESSOAIS → NÃO coleta (o app não pede nome, e-mail, CPF etc.)
+    10. ATIVIDADE DO APLICATIVO → NÃO envia para servidores (histórico fica local)
+    11. INFORMAÇÕES E DESEMPENHO DO APP → NÃO coleta crash reports remotamente
+        (crashlog é salvo localmente, não transmitido)
+    ─────────────────────────────────────────────────────────────────────────────
+-->
+<safety-labels>
+
+    <!--
+        Categoria: IDs do dispositivo
+        Tipo de dado: Advertising ID (GAID)
+        Coletado por: Google AdMob (somente versão gratuita / flavor "free")
+        Finalidade: Publicidade personalizada ou não personalizada
+        Obrigatório: Não (usuário pode recusar via UMP / desativar no Android)
+        Compartilhado com terceiros: Sim (Google LLC)
+        Criptografado em trânsito: Sim (HTTPS)
+    -->
+    <data-shared>
+        <category name="device_or_other_ids">
+            <type name="advertising_id">
+                <purpose name="advertising" />
+                <is_collected_for_required_purpose>false</is_collected_for_required_purpose>
+                <encrypted_in_transit>true</encrypted_in_transit>
+                <user_can_delete>true</user_can_delete>
+                <note>
+                    Coletado apenas na versão gratuita pelo Google AdMob.
+                    Usuário pode revogar em: Configurações Android → Google → Anúncios.
+                    O consentimento é solicitado via UMP antes de qualquer coleta.
+                </note>
+            </type>
+        </category>
+    </data-shared>
+
+    <!--
+        Dados armazenados LOCALMENTE no dispositivo (NÃO enviados a servidores):
+        - Credenciais IPTV (URL M3U, usuário/senha Xtream, MAC Stalker)
+        - Histórico de reprodução
+        - Favoritos
+        → NÃO precisam ser declarados no Data Safety (são dados locais apenas)
+    -->
+
+    <security-practices>
+        <!-- Backup desativado — credenciais não vão para nuvem do Google -->
+        <practice name="no_data_collected_outside_app" value="true" />
+        <!-- O app não tem servidor próprio — dados só ficam no dispositivo -->
+        <practice name="data_can_be_deleted" value="true" />
+    </security-practices>
+
+</safety-labels>

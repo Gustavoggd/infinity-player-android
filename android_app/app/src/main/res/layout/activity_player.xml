@@ -1,0 +1,331 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Player Activity — espelho do PlayerScreen Kivy
+     Fundo preto, ExoPlayerView tela cheia, overlay top + bottom com controles -->
+<FrameLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/player_bg"
+    android:keepScreenOn="true">
+
+    <!-- ExoPlayer PlayerView (tela cheia) -->
+    <androidx.media3.ui.PlayerView
+        android:id="@+id/playerView"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        app:use_controller="false"
+        app:resize_mode="fit"
+        app:surface_type="surface_view"
+        android:background="@color/player_bg" />
+
+    <!-- Estado: buffering/carregando (sobreposto ao vídeo) -->
+    <FrameLayout
+        android:id="@+id/loadingOverlay"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="#80000000">
+
+        <LinearLayout
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center"
+            android:orientation="vertical"
+            android:gravity="center"
+            android:padding="16dp">
+
+            <ProgressBar
+                android:layout_width="48dp"
+                android:layout_height="48dp"
+                android:indeterminateTint="@color/accent_gold" />
+
+            <TextView
+                android:id="@+id/loadingText"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/player_loading"
+                android:textColor="@color/text_primary_full"
+                android:textSize="14sp"
+                android:layout_marginTop="8dp" />
+        </LinearLayout>
+    </FrameLayout>
+
+    <!-- Estado: erro -->
+    <LinearLayout
+        android:id="@+id/errorOverlay"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:orientation="vertical"
+        android:gravity="center"
+        android:background="#CC000000"
+        android:visibility="gone">
+
+        <TextView
+            android:id="@+id/errorText"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/player_error"
+            android:textColor="@color/color_error"
+            android:textSize="16sp"
+            android:gravity="center"
+            android:layout_marginBottom="16dp" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnRetry"
+            style="@style/Widget.InfinityPlayer.Button.Primary"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/player_retry" />
+    </LinearLayout>
+
+    <!-- OVERLAY DE CONTROLES (aparece/desaparece ao tocar) -->
+    <FrameLayout
+        android:id="@+id/controlsOverlay"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:visibility="visible">
+
+        <!-- Gradiente superior -->
+        <View
+            android:layout_width="match_parent"
+            android:layout_height="80dp"
+            android:layout_gravity="top"
+            android:background="@drawable/gradient_top_overlay" />
+
+        <!-- Gradiente inferior -->
+        <View
+            android:layout_width="match_parent"
+            android:layout_height="120dp"
+            android:layout_gravity="bottom"
+            android:background="@drawable/gradient_bottom_overlay" />
+
+        <!-- BARRA SUPERIOR: voltar + título + badges -->
+        <LinearLayout
+            android:id="@+id/topBar"
+            android:layout_width="match_parent"
+            android:layout_height="44dp"
+            android:layout_gravity="top"
+            android:orientation="horizontal"
+            android:paddingHorizontal="10dp"
+            android:gravity="center_vertical"
+            android:spacing="8dp">
+
+            <!-- Botão fechar (X) -->
+            <ImageButton
+                android:id="@+id/btnClose"
+                android:layout_width="44dp"
+                android:layout_height="44dp"
+                android:src="@android:drawable/ic_menu_close_clear_cancel"
+                android:background="?attr/selectableItemBackgroundBorderless"
+                android:tint="@color/text_primary_full"
+                android:contentDescription="Fechar" />
+
+            <!-- Badge resolução -->
+            <TextView
+                android:id="@+id/badgeResolution"
+                android:layout_width="wrap_content"
+                android:layout_height="22dp"
+                android:textColor="@color/text_primary_full"
+                android:textSize="10sp"
+                android:textStyle="bold"
+                android:gravity="center"
+                android:paddingHorizontal="8dp"
+                android:background="@drawable/bg_badge_dark"
+                android:visibility="gone" />
+
+            <!-- Badge codec -->
+            <TextView
+                android:id="@+id/badgeCodec"
+                android:layout_width="wrap_content"
+                android:layout_height="22dp"
+                android:textColor="@color/text_primary_full"
+                android:textSize="10sp"
+                android:textStyle="bold"
+                android:gravity="center"
+                android:paddingHorizontal="8dp"
+                android:background="@drawable/bg_badge_dark"
+                android:visibility="gone" />
+
+            <View android:layout_width="0dp" android:layout_height="1dp" android:layout_weight="1" />
+
+            <!-- Título do canal/filme -->
+            <TextView
+                android:id="@+id/playerTitle"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="2"
+                android:textColor="@color/text_primary_full"
+                android:textSize="14sp"
+                android:textStyle="bold"
+                android:gravity="center"
+                android:ellipsize="end"
+                android:maxLines="1" />
+
+            <View android:layout_width="0dp" android:layout_height="1dp" android:layout_weight="1" />
+
+            <!-- Favorito -->
+            <ImageButton
+                android:id="@+id/btnFavorite"
+                android:layout_width="44dp"
+                android:layout_height="44dp"
+                android:src="@android:drawable/btn_star_big_off"
+                android:background="?attr/selectableItemBackgroundBorderless"
+                android:tint="@color/accent_gold"
+                android:contentDescription="Favorito" />
+
+            <!-- PiP (Picture in Picture) -->
+            <ImageButton
+                android:id="@+id/btnPip"
+                android:layout_width="44dp"
+                android:layout_height="44dp"
+                android:src="@android:drawable/ic_menu_crop"
+                android:background="?attr/selectableItemBackgroundBorderless"
+                android:tint="@color/text_primary_full"
+                android:contentDescription="PiP" />
+        </LinearLayout>
+
+        <!-- Toque central para play/pause -->
+        <FrameLayout
+            android:id="@+id/centerTouchArea"
+            android:layout_width="80dp"
+            android:layout_height="80dp"
+            android:layout_gravity="center"
+            android:clickable="true"
+            android:focusable="true">
+
+            <ImageButton
+                android:id="@+id/btnPlayPause"
+                android:layout_width="64dp"
+                android:layout_height="64dp"
+                android:layout_gravity="center"
+                android:src="@android:drawable/ic_media_pause"
+                android:background="@drawable/bg_play_button"
+                android:tint="@color/text_primary_full"
+                android:contentDescription="Play/Pause" />
+        </FrameLayout>
+
+        <!-- BARRA INFERIOR: seekbar + tempo + controles -->
+        <LinearLayout
+            android:id="@+id/bottomBar"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_gravity="bottom"
+            android:orientation="vertical"
+            android:paddingHorizontal="10dp"
+            android:paddingBottom="12dp">
+
+            <!-- SeekBar (visível só para VOD) -->
+            <SeekBar
+                android:id="@+id/seekBar"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:progressTint="@color/accent_gold"
+                android:thumbTint="@color/accent_gold"
+                android:progressBackgroundTint="@color/border_subtle"
+                android:visibility="gone" />
+
+            <!-- Linha de tempo + controles -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="44dp"
+                android:orientation="horizontal"
+                android:gravity="center_vertical"
+                android:spacing="8dp">
+
+                <!-- Tempo atual / duração -->
+                <TextView
+                    android:id="@+id/timeText"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:textColor="@color/text_primary_full"
+                    android:textSize="12sp"
+                    android:text="00:00 / --:--"
+                    android:visibility="gone" />
+
+                <View android:layout_width="0dp" android:layout_height="1dp" android:layout_weight="1" />
+
+                <!-- Velocidade (VOD) -->
+                <TextView
+                    android:id="@+id/btnSpeed"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="1×"
+                    android:textColor="@color/text_primary_full"
+                    android:textSize="13sp"
+                    android:textStyle="bold"
+                    android:paddingHorizontal="12dp"
+                    android:paddingVertical="4dp"
+                    android:background="@drawable/bg_badge_dark"
+                    android:clickable="true"
+                    android:focusable="true"
+                    android:visibility="gone" />
+
+                <!-- Navegação canal anterior -->
+                <ImageButton
+                    android:id="@+id/btnPrevChannel"
+                    android:layout_width="40dp"
+                    android:layout_height="40dp"
+                    android:src="@android:drawable/ic_media_previous"
+                    android:background="?attr/selectableItemBackgroundBorderless"
+                    android:tint="@color/text_primary_full"
+                    android:contentDescription="Canal anterior" />
+
+                <!-- Navegação próximo canal -->
+                <ImageButton
+                    android:id="@+id/btnNextChannel"
+                    android:layout_width="40dp"
+                    android:layout_height="40dp"
+                    android:src="@android:drawable/ic_media_next"
+                    android:background="?attr/selectableItemBackgroundBorderless"
+                    android:tint="@color/text_primary_full"
+                    android:contentDescription="Próximo canal" />
+
+                <!-- EPG / Info -->
+                <ImageButton
+                    android:id="@+id/btnEpg"
+                    android:layout_width="40dp"
+                    android:layout_height="40dp"
+                    android:src="@android:drawable/ic_menu_info_details"
+                    android:background="?attr/selectableItemBackgroundBorderless"
+                    android:tint="@color/text_primary_full"
+                    android:contentDescription="EPG / Info" />
+            </LinearLayout>
+
+            <!-- EPG panel (expansível) -->
+            <LinearLayout
+                android:id="@+id/epgPanel"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:visibility="gone"
+                android:background="@drawable/bg_card"
+                android:padding="12dp"
+                android:layout_marginBottom="4dp">
+
+                <TextView
+                    android:id="@+id/epgCurrentShow"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:textColor="@color/text_primary_full"
+                    android:textSize="14sp"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:id="@+id/epgCurrentTime"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:textColor="@color/text_epg_blue"
+                    android:textSize="12sp" />
+
+                <TextView
+                    android:id="@+id/epgNextShow"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:textColor="@color/text_secondary"
+                    android:textSize="12sp"
+                    android:layout_marginTop="4dp" />
+            </LinearLayout>
+        </LinearLayout>
+    </FrameLayout>
+
+</FrameLayout>

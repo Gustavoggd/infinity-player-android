@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:tools="http://schemas.android.com/tools">
+
+    <!-- Tema base escuro (sem ActionBar) -->
+    <style name="Theme.InfinityPlayer" parent="Theme.Material3.Dark.NoActionBar">
+        <item name="colorPrimary">@color/accent_gold</item>
+        <item name="colorPrimaryVariant">@color/accent_gold_dark</item>
+        <item name="colorOnPrimary">@color/bg_main</item>
+        <item name="colorSecondary">@color/accent_gold</item>
+        <item name="colorSurface">@color/bg_card</item>
+        <item name="android:colorBackground">@color/bg_main</item>
+        <item name="android:windowBackground">@color/bg_main</item>
+        <item name="android:statusBarColor">@color/bg_header</item>
+        <item name="android:navigationBarColor">@color/bg_main</item>
+        <item name="android:windowLightStatusBar" tools:targetApi="23">false</item>
+        <item name="android:windowLightNavigationBar" tools:targetApi="27">false</item>
+        <item name="android:colorEdgeEffect">@color/accent_gold</item>
+    </style>
+
+    <!-- Tema Player: tela cheia, preto total -->
+    <style name="Theme.InfinityPlayer.Player" parent="Theme.InfinityPlayer">
+        <item name="android:windowBackground">@color/player_bg</item>
+        <item name="android:statusBarColor">@color/transparent</item>
+        <item name="android:navigationBarColor">@color/transparent</item>
+        <item name="android:windowLayoutInDisplayCutoutMode" tools:targetApi="28">shortEdges</item>
+        <item name="android:windowTranslucentStatus">true</item>
+        <item name="android:windowTranslucentNavigation">true</item>
+        <item name="android:windowFullscreen">true</item>
+    </style>
+
+    <!-- Botão primário dourado -->
+    <style name="Widget.InfinityPlayer.Button.Primary" parent="Widget.Material3.Button">
+        <item name="android:backgroundTint">@color/accent_gold</item>
+        <item name="android:textColor">@color/bg_main</item>
+        <item name="android:textStyle">bold</item>
+        <item name="cornerRadius">24dp</item>
+    </style>
+
+    <!-- Tab layout personalizado -->
+    <style name="Widget.InfinityPlayer.TabLayout" parent="Widget.Material3.TabLayout">
+        <item name="tabSelectedTextColor">@color/tab_selected_text</item>
+        <item name="tabTextColor">@color/tab_unselected_text</item>
+        <item name="tabIndicatorColor">@color/accent_gold</item>
+        <item name="tabBackground">@color/transparent</item>
+    </style>
+
+    <!-- TextInputLayout escuro -->
+    <style name="Widget.InfinityPlayer.TextInput" parent="Widget.Material3.TextInputLayout.OutlinedBox">
+        <item name="boxStrokeColor">@color/border_glass</item>
+        <item name="hintTextColor">@color/text_hint</item>
+        <item name="android:textColorHint">@color/text_hint</item>
+    </style>
+
+</resources>

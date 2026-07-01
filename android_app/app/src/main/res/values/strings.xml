@@ -1,0 +1,132 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Infinity Player</string>
+    <!-- Mantida por compatibilidade; a versão exibida ao usuário vem de app_version_name -->
+    <string name="app_version">1.5.3</string>
+
+    <!-- Login / Perfil -->
+    <string name="add_profile">Adicionar perfil</string>
+    <string name="select_profile">Selecionar perfil</string>
+    <string name="edit_profile">Editar perfil</string>
+    <string name="delete_profile">Excluir perfil</string>
+    <string name="profile_name">Nome do perfil</string>
+    <string name="profile_name_hint">Ex: Meu IPTV</string>
+
+    <!-- Tabs de tipo de playlist -->
+    <string name="tab_m3u">M3U / M3U8</string>
+    <string name="tab_xtream">Xtream Codes</string>
+    <string name="tab_stalker">Stalker / MAC</string>
+
+    <!-- Campos M3U -->
+    <string name="m3u_url">URL da Playlist M3U</string>
+    <string name="m3u_url_hint">http:// ou https://...</string>
+
+    <!-- Campos Xtream -->
+    <string name="xtream_server">Servidor</string>
+    <string name="xtream_server_hint">http://servidor:porta</string>
+    <string name="xtream_user">Usuário</string>
+    <string name="xtream_pass">Senha</string>
+
+    <!-- Campos Stalker -->
+    <string name="stalker_portal">URL do Portal</string>
+    <string name="stalker_mac">Endereço MAC</string>
+    <string name="stalker_mac_hint">00:1A:79:XX:XX:XX</string>
+
+    <!-- Ações -->
+    <string name="btn_connect">Conectar</string>
+    <string name="btn_save">Salvar</string>
+    <string name="btn_cancel">Cancelar</string>
+    <string name="btn_back">Voltar</string>
+    <string name="btn_ok">OK</string>
+    <string name="btn_delete">Excluir</string>
+    <string name="btn_retry">Tentar novamente</string>
+
+    <!-- Main tabs -->
+    <string name="tab_live">AO VIVO</string>
+    <string name="tab_movies">FILMES</string>
+    <string name="tab_series">SÉRIES</string>
+    <string name="tab_favorites">FAVORITOS</string>
+    <string name="tab_history">HISTÓRICO</string>
+
+    <!-- Player -->
+    <string name="player_loading">Carregando...</string>
+    <string name="player_error">Erro ao reproduzir stream</string>
+    <string name="player_buffering">Buffering...</string>
+    <string name="player_retry">Tentar novamente</string>
+    <string name="player_no_signal">Sem sinal</string>
+
+    <!-- Pesquisa -->
+    <string name="search_hint">Pesquisar canal, filme ou série...</string>
+    <string name="no_results">Nenhum resultado encontrado</string>
+
+    <!-- Favoritos -->
+    <string name="favorites_empty">Nenhum favorito ainda\nToque no ★ para adicionar</string>
+    <string name="added_to_favorites">Adicionado aos favoritos</string>
+    <string name="removed_from_favorites">Removido dos favoritos</string>
+
+    <!-- Histórico -->
+    <string name="history_empty">Nenhum histórico de reprodução</string>
+    <string name="clear_history">Limpar histórico</string>
+
+    <!-- Configurações -->
+    <string name="settings">Configurações</string>
+    <string name="settings_playback">REPRODUÇÃO</string>
+    <string name="settings_auto_resume">Continuar de onde parou</string>
+    <string name="settings_auto_resume_desc">Retomar VOD/séries automaticamente</string>
+    <string name="settings_buffer_size">Tamanho do buffer</string>
+    <string name="settings_buffer_size_desc">Ajuste para conexões lentas</string>
+    <string name="settings_app_section">APLICATIVO</string>
+    <string name="settings_parental">Controle parental</string>
+    <string name="settings_parental_desc">Restringir conteúdo por classificação</string>
+    <string name="settings_clear_cache">Limpar cache</string>
+    <string name="settings_clear_cache_desc">Remover imagens e dados em cache</string>
+    <string name="settings_about">Sobre</string>
+    <string name="settings_version">Versão</string>
+
+    <!-- Configurações — Perfil -->
+    <string name="settings_profile_section">PERFIL</string>
+    <string name="settings_active_profile">Perfil ativo</string>
+    <string name="settings_switch_profile">Trocar / Adicionar perfil</string>
+    <string name="settings_switch_profile_desc">Selecionar ou criar outro perfil</string>
+    <string name="settings_remove_profile">Remover perfil atual</string>
+    <string name="settings_remove_profile_desc">Apagar este perfil e escolher outro</string>
+    <string name="settings_remove_profile_title">Remover perfil</string>
+    <string name="settings_remove_profile_confirm">Deseja remover o perfil \"%s\"? Esta ação não pode ser desfeita.</string>
+    <string name="settings_remove_profile_btn">Remover</string>
+
+    <!-- Erros -->
+    <string name="error_connection">Erro de conexão</string>
+    <string name="error_invalid_url">URL inválida</string>
+    <string name="error_load_playlist">Erro ao carregar playlist</string>
+    <string name="error_auth">Usuário ou senha incorretos</string>
+
+    <!-- Versão do app (deve ser igual ao versionName do build.gradle) -->
+    <string name="app_version_name">1.5.3</string>
+
+    <!-- Política de Privacidade -->
+    <string name="privacy_policy_title">Política de Privacidade</string>
+    <string name="privacy_policy_link">Política de Privacidade</string>
+    <string name="terms_of_service_link">Termos de Uso</string>
+
+    <!-- Diálogo de ToS/Privacidade no primeiro acesso -->
+    <string name="tos_dialog_title">Termos de Uso e Privacidade</string>
+    <string name="tos_dialog_accept">Aceitar e continuar</string>
+    <string name="tos_dialog_decline">Recusar</string>
+    <string name="tos_dialog_message">Antes de continuar, leia nossos Termos de Uso e Política de Privacidade.
+
+O Infinity Player é um player multimídia pessoal. O aplicativo NÃO fornece, distribui ou hospeda nenhum conteúdo de vídeo ou áudio. Todo o conteúdo reproduzido é proveniente das suas próprias playlists e assinaturas IPTV.
+
+Ao continuar, você confirma que:
+• Possui licença ou assinatura válida para os conteúdos que irá reproduzir.
+• Leu e concorda com nossa Política de Privacidade.
+• Tem 18 anos ou mais (ou possui autorização dos responsáveis).</string>
+
+    <!-- Política de Privacidade (texto completo — exibido offline) -->
+    <string name="privacy_policy_full_text">POLÍTICA DE PRIVACIDADE — INFINITY PLAYER\n\nÚltima atualização: julho de 2025\n\n1. INFORMAÇÕES QUE COLETAMOS\n\nO Infinity Player coleta apenas os dados estritamente necessários para o funcionamento do aplicativo:\n\n• Dados de perfil: nome do perfil e credenciais de conexão (URL M3U, usuário/senha Xtream ou MAC Stalker) inseridos pelo próprio usuário. Estes dados são armazenados EXCLUSIVAMENTE no dispositivo local e nunca são transmitidos aos nossos servidores.\n\n• Histórico de reprodução: lista dos conteúdos reproduzidos recentemente, armazenada localmente no dispositivo.\n\n• Favoritos: lista de canais/filmes/séries marcados como favoritos, armazenada localmente no dispositivo.\n\n• Dados de uso de anúncios (apenas versão gratuita): o Google AdMob pode coletar identificadores de dispositivo (Advertising ID) para personalização de anúncios, conforme a Política de Privacidade do Google (https://policies.google.com/privacy).\n\n2. COMO USAMOS OS DADOS\n\nOs dados coletados são usados exclusivamente para:\n• Autenticar e conectar aos servidores IPTV que você configurou.\n• Exibir seu histórico e favoritos dentro do aplicativo.\n• Exibir anúncios relevantes (somente versão gratuita).\n\n3. COMPARTILHAMENTO DE DADOS\n\nNÃO compartilhamos seus dados de perfil ou navegação com terceiros. As credenciais de conexão são transmitidas diretamente ao servidor IPTV configurado por você, sem intermediação do Infinity Player.\n\n4. ARMAZENAMENTO E SEGURANÇA\n\nTodos os dados são armazenados no armazenamento privado do aplicativo no seu dispositivo. O backup automático para nuvem está DESATIVADO para proteger suas credenciais.\n\n5. SEUS DIREITOS (LGPD — Lei 13.709/2018)\n\nVocê pode a qualquer momento:\n• Visualizar seus dados acessando as configurações do app.\n• Excluir seus dados removendo um perfil ou desinstalando o aplicativo.\n• Revogar o consentimento de anúncios personalizados nas configurações do seu dispositivo Android.\n\n6. CONTEÚDO DE TERCEIROS\n\nO Infinity Player é um PLAYER MULTIMÍDIA PESSOAL. O aplicativo NÃO fornece, hospeda, distribui ou indexa qualquer conteúdo de vídeo, áudio ou de qualquer outra mídia. O usuário é inteiramente responsável pela legalidade do conteúdo reproduzido por meio de suas próprias playlists e assinaturas.\n\n7. CONTATO\n\nDúvidas sobre esta política: suporte@infinityplayer.app\n\nAo usar o aplicativo, você concorda com os termos desta Política de Privacidade.</string>
+
+    <!-- Disclaimer IPTV (exibido na tela de adicionar perfil) -->
+    <string name="iptv_disclaimer">ⓘ O Infinity Player é um player pessoal. Você precisa de uma assinatura IPTV própria. O app não fornece canais, filmes ou séries.</string>
+</string>
+    <string name="loading">Carregando...</string>
+    <string name="try_again">Tentar novamente</string>
+</resources>

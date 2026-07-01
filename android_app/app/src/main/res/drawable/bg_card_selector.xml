@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Selector para card de canal: borda dourada quando focado (TV Box) ou selecionado (mini player) -->
+<selector xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:state_focused="true" android:drawable="@drawable/bg_card_focused" />
+    <item android:state_selected="true" android:drawable="@drawable/bg_card_focused" />
+    <item android:drawable="@drawable/bg_card" />
+</selector>

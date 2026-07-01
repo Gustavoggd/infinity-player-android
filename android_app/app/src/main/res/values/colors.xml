@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Fundos principais — espelho exato das cores Kivy -->
+    <!-- Login: rgba(0.06, 0.12, 0.22) → #0F1F38 -->
+    <color name="bg_login">#0F1F38</color>
+    <!-- Main/Settings: rgba(0.07, 0.07, 0.10) → #121219</color> -->
+    <color name="bg_main">#12121A</color>
+    <!-- Header bar: rgba(0.09, 0.09, 0.13) → #171721 -->
+    <color name="bg_header">#17171F</color>
+    <!-- Card: rgba(0.12, 0.13, 0.16) → #1E2129 -->
+    <color name="bg_card">#1E2129</color>
+    <!-- Card logo area: rgba(0.08, 0.09, 0.12) → #14171E -->
+    <color name="bg_card_logo">#14171E</color>
+    <!-- Card glass (login): rgba(1,1,1,0.08) → #14FFFFFF aplied via alpha -->
+    <color name="bg_card_glass">#14FFFFFF</color>
+
+    <!-- Accent dourado (foco / seleção): rgba(0.95, 0.65, 0.18) → #F2A62E -->
+    <color name="accent_gold">#F2A62E</color>
+    <color name="accent_gold_dark">#C4841A</color>
+
+    <!-- Texto -->
+    <color name="text_primary">#E6E6E6</color>
+    <!-- rgba(0.9,0.9,0.9) -->
+    <color name="text_primary_full">#FFFFFF</color>
+    <color name="text_secondary">#999999</color>
+    <color name="text_hint">#808080</color>
+    <!-- EPG/info blue: rgba(0.4, 0.65, 1.0) → #66A6FF -->
+    <color name="text_epg_blue">#66A6FF</color>
+    <!-- Section header red: rgba(0.91, 0.12, 0.21) → #E81F35 -->
+    <color name="accent_red">#E81F35</color>
+
+    <!-- Bordas -->
+    <color name="border_subtle">#14FFFFFF</color>
+    <!-- rgba(1,1,1,0.08) -->
+    <color name="border_glass">#29FFFFFF</color>
+    <!-- rgba(1,1,1,0.16) -->
+    <color name="border_focused">#F2A62E</color>
+
+    <!-- Tab -->
+    <color name="tab_bg">#F2F2F2</color>
+    <color name="tab_selected_text">#12121A</color>
+    <color name="tab_unselected_text">#808080</color>
+
+    <!-- Input -->
+    <color name="input_bg">#0D0D0D</color>
+    <color name="input_focused_bg">#1A2340</color>
+
+    <!-- Status / feedback -->
+    <color name="color_success">#4CAF50</color>
+    <color name="color_error">#CF6679</color>
+    <color name="color_warning">#F2A62E</color>
+
+    <!-- Player overlay -->
+    <color name="player_overlay_top">#B3000000</color>
+    <color name="player_overlay_bottom">#CC000000</color>
+    <color name="player_bg">#000000</color>
+
+    <!-- Transparent helpers -->
+    <color name="transparent">#00000000</color>
+</resources>

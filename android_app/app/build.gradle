@@ -1,0 +1,156 @@
+plugins {
+    alias(libs.plugins.android.application)
+    alias(libs.plugins.kotlin.android)
+    alias(libs.plugins.kotlin.parcelize)
+}
+
+def keystoreProps = new Properties()
+def keystorePropsFile = rootProject.file('keystore.properties')
+if (keystorePropsFile.exists()) {
+    keystorePropsFile.withInputStream { keystoreProps.load(it) }
+}
+
+// Lê local.properties para injetar IDs sensíveis via BuildConfig (nunca hardcodados no source)
+def localProps = new Properties()
+def localPropsFile = rootProject.file('local.properties')
+if (localPropsFile.exists()) {
+    localPropsFile.withInputStream { localProps.load(it) }
+}
+
+// IDs de teste (fallback seguro para builds sem local.properties configurado)
+def admobAppId        = localProps.getProperty('admob.appId',        'ca-app-pub-3940256099942544~3347511713')
+def admobBannerId     = localProps.getProperty('admob.bannerId',     'ca-app-pub-3940256099942544/6300978111')
+def admobInterstitial = localProps.getProperty('admob.interstitialId','ca-app-pub-3940256099942544/1033173712')
+def privacyPolicyUrl  = localProps.getProperty('privacy.policyUrl',  'https://exemplo.com/privacidade')
+
+android {
+    namespace = "com.infinityplayer"
+    compileSdk = 35
+
+    defaultConfig {
+        applicationId = "com.infinityplayer.infinityplayer"
+        minSdk = 21
+        targetSdk = 35
+        versionCode = 102150004
+        versionName = "1.5.3"
+        testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
+
+        // Injeta IDs do AdMob via BuildConfig (lidos de local.properties, não commitados)
+        buildConfigField "String", "ADMOB_BANNER_ID",       "\"${admobBannerId}\""
+        buildConfigField "String", "ADMOB_INTERSTITIAL_ID", "\"${admobInterstitial}\""
+        buildConfigField "String", "PRIVACY_POLICY_URL",    "\"${privacyPolicyUrl}\""
+
+        // Injeta App ID no AndroidManifest via placeholder (meta-data do AdMob)
+        manifestPlaceholders = [admobAppId: admobAppId]
+    }
+
+    signingConfigs {
+        release {
+            storeFile = keystoreProps['storeFile'] ? rootProject.file(keystoreProps['storeFile']) : null
+            storePassword = keystoreProps['storePassword']
+            keyAlias = keystoreProps['keyAlias']
+            keyPassword = keystoreProps['keyPassword']
+        }
+    }
+
+    buildTypes {
+        release {
+            signingConfig = signingConfigs.release
+            minifyEnabled = true
+            shrinkResources = true
+            proguardFiles(
+                getDefaultProguardFile("proguard-android-optimize.txt"),
+                "proguard-rules.pro"
+            )
+        }
+        debug {
+            debuggable = true
+        }
+    }
+
+    flavorDimensions "version"
+    productFlavors {
+        free {
+            dimension "version"
+            // Versão gratuita: exibe anúncios AdMob
+            buildConfigField "boolean", "IS_FREE", "true"
+        }
+        paid {
+            dimension "version"
+            // Versão paga: sem anúncios
+            applicationIdSuffix ".pro"
+            buildConfigField "boolean", "IS_FREE", "false"
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility = JavaVersion.VERSION_17
+        targetCompatibility = JavaVersion.VERSION_17
+    }
+
+    kotlinOptions {
+        jvmTarget = "17"
+    }
+
+    buildFeatures {
+        viewBinding = true
+        buildConfig = true
+    }
+
+    packaging {
+        resources {
+            excludes += "/META-INF/{AL2.0,LGPL2.1}"
+        }
+    }
+}
+
+dependencies {
+    implementation(libs.androidx.core.ktx)
+    implementation(libs.androidx.appcompat)
+    implementation(libs.material)
+    implementation(libs.androidx.constraintlayout)
+    implementation(libs.recyclerview)
+    implementation(libs.viewpager2)
+    implementation(libs.swiperefreshlayout)
+
+    // Lifecycle / ViewModel / LiveData
+    implementation(libs.androidx.lifecycle.viewmodel)
+    implementation(libs.androidx.lifecycle.livedata)
+    implementation(libs.androidx.lifecycle.runtime)
+
+    // Navigation
+    implementation(libs.androidx.navigation.fragment)
+    implementation(libs.androidx.navigation.ui)
+
+    // ExoPlayer / Media3
+    implementation(libs.media3.exoplayer)
+    implementation(libs.media3.exoplayer.hls)
+    implementation(libs.media3.exoplayer.rtsp)
+    implementation(libs.media3.datasource)
+    implementation(libs.media3.ui)
+    implementation(libs.media3.session)
+
+    // Glide (imagens de canal/poster)
+    implementation(libs.glide)
+    annotationProcessor(libs.glide.compiler)
+
+    // OkHttp3 (requisições HTTP)
+    implementation(libs.okhttp)
+    implementation(libs.okhttp.logging)
+
+    // Gson (JSON)
+    implementation(libs.gson)
+
+    // Coroutines
+    implementation(libs.coroutines.android)
+
+    // TV / Leanback (navegação por controle remoto e D-pad)
+    implementation(libs.androidx.leanback)
+
+    // AdMob — somente na versão gratuita
+    freeImplementation(libs.play.services.ads)
+
+    // UMP (User Messaging Platform) — consentimento GDPR/LGPD — TODAS as variantes
+    // Exigido pelo Google Play mesmo na versão paga (coleta de dados via Play Services)
+    implementation(libs.user.messaging.platform)
+}
